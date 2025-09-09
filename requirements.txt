@@ -1,0 +1,12 @@
+PyQt5
+QDarkStyle
+matplotlib
+numpy
+scipy
+librosa
+soundfile
+pydub
+sounddevice
+deep-filter
+torch
+torchaudio
