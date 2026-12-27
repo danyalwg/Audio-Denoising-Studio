@@ -1,19 +1,12 @@
-# Repository: audio-denoise-anc-studio
+# Audio Denoising Studio
 
-# README.md
-
-> **Audio Denoise + Real-time ANC Studio**  
-> A polished desktop application for **audio file denoising**, **deep analysis with side-by-side plots**, and **real-time microphone enhancement to speakers**.  
-> Built in **Python** (no virtual environments required), using **PyQt5, QDarkStyle, Matplotlib, NumPy/SciPy/librosa, sounddevice**, and **DeepFilterNet** for AI denoising.
-
----
+Compare a noisy recording with DSP and DeepFilterNet output, inspect spectra and listen to a live microphone through headphones. The live mode processes microphone audio. It does not cancel room noise acoustically.
 
 ## Table of Contents
 
-- [Why This Project](#why-this-project)
 - [Key Capabilities](#key-capabilities)
 - [What You Get (At a Glance)](#what-you-get-at-a-glance)
-- [Install & Run — No Environments](#install--run--no-environments)
+- [Install and Run](#install-and-run)
   - [Linux (python3)](#linux-python3)
   - [Windows (python)](#windows-python)
   - [Raspberry Pi (python3)](#raspberry-pi-python3)
@@ -32,24 +25,8 @@
 - [Performance, Latency & Quality](#performance-latency--quality)
 - [Troubleshooting (Fast Fixes)](#troubleshooting-fast-fixes)
 - [Security & Safety Notes](#security--safety-notes)
-- [Publish to GitHub](#publish-to-github)
 - [Roadmap](#roadmap)
 - [License & Credits](#license--credits)
-
----
-
-## Why This Project
-
-Professionals and students alike often need **both**:
-1) **Off-line cleanup** of recordings (lectures, interviews, labs), and  
-2) **On-line, realtime enhancement** for live demos, calls, and experiments.
-
-This project **combines both worlds** into a single, **client-friendly studio app**:
-- Click-simple denoise (DSP & AI)
-- Engineering-grade plots and metrics to **prove** improvement
-- Headphone-friendly, low-latency **realtime enhancement**
-
-All with a **clear, modern UI**, and **no virtual environments** required.
 
 ---
 
@@ -69,16 +46,15 @@ All with a **clear, modern UI**, and **no virtual environments** required.
 
 ## What You Get (At a Glance)
 
-- A self-contained Python application (no conda/venv required).
+- A self-contained Python application.
 - Clean repository layout.
 - Clear instructions for **Linux**, **Windows**, and **Raspberry Pi**.
 - Extensible modules (swap in another model, tweak DSP, add metrics).
 
 ---
 
-## Install & Run — No Environments
+## Install and Run
 
-> You asked: **no conda, no venv**. The commands below install system-wide (or user-local) using `pip`/`pip3`.  
 > **FFmpeg** is required for MP3/M4A. Verify with `ffmpeg -version`.
 
 ### Linux (python3)
@@ -93,8 +69,8 @@ sudo apt install -y python3 python3-pip ffmpeg libsndfile1 libportaudio2
 2) **Clone & install Python deps**
 
 ```bash
-git clone https://github.com/<your-org>/audio-denoise-anc-studio.git
-cd audio-denoise-anc-studio
+git clone https://github.com/danyalwg/Audio-Denoising-Studio.git
+cd Audio-Denoising-Studio
 pip3 install -r requirements.txt
 # Optional: GPU acceleration (pick CUDA wheel matching your system)
 # pip3 install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
@@ -121,8 +97,8 @@ python3 main.py
 3) **Clone & install**
 
 ```batch
-git clone https://github.com/<your-org>/audio-denoise-anc-studio.git
-cd audio-denoise-anc-studio
+git clone https://github.com/danyalwg/Audio-Denoising-Studio.git
+cd Audio-Denoising-Studio
 pip install -r requirements.txt
 REM Optional: install CUDA-enabled Torch for your GPU if desired:
 REM pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
@@ -150,8 +126,8 @@ sudo apt install -y python3 python3-pip ffmpeg libsndfile1 libportaudio2
 2) **Clone & install**
 
 ```bash
-git clone https://github.com/<your-org>/audio-denoise-anc-studio.git
-cd audio-denoise-anc-studio
+git clone https://github.com/danyalwg/Audio-Denoising-Studio.git
+cd Audio-Denoising-Studio
 pip3 install -r requirements.txt
 # If Torch default fails on ARM, use CPU wheels:
 # pip3 install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
@@ -168,7 +144,7 @@ python3 main.py
 ## Directory Structure
 
 ```
-audio-denoise-anc-studio/
+Audio-Denoising-Studio/
 ├─ main.py
 ├─ requirements.txt
 ├─ audio_files/
@@ -350,30 +326,6 @@ Mic ──► [Resample→48k] ──► [DeepFilterNet] ──► [Resample→D
 
 ---
 
-## Publish to GitHub
-
-1) **Initialize & commit**
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Audio Denoise + Real-time ANC Studio"
-```
-
-2) **Create the remote repo** (on GitHub UI) with the name:
-
-**`audio-denoise-anc-studio`**
-
-3) **Add remote & push**
-
-```bash
-git branch -M main
-git remote add origin https://github.com/<your-org>/audio-denoise-anc-studio.git
-git push -u origin main
-```
-
----
-
 ## Roadmap
 
 - Record-to-file (WAV) directly from the app.
@@ -385,26 +337,5 @@ git push -u origin main
 
 ## License & Credits
 
-- Code in this repository: **MIT** (change as required for your client).  
+- Code in this repository: **MIT**.  
 - **DeepFilterNet**, **Torch**, **librosa**, **soundfile/sndfile**, **sounddevice/PortAudio**, **Matplotlib**, **SciPy** are credited to their respective authors and licenses.
-
----
-
-## requirements.txt (no versions)
-
-> You requested **no version pins**:
-
-```
-PyQt5
-QDarkStyle
-matplotlib
-numpy
-scipy
-librosa
-soundfile
-pydub
-sounddevice
-deep-filter
-torch
-torchaudio
-```
